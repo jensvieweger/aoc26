@@ -9,7 +9,7 @@ fn parse_data(data: &Vec<String>) -> Option<Vec<i32>> {
     Some(result)
 }
 
-pub fn get_day01(data: &Vec<String>) -> Option<i32> {
+pub fn get_day01(data: &Vec<String>, part_two:bool) -> Option<i32> {
     let parsed_data = parse_data(data);
     if parsed_data.is_none() {
         return None;
@@ -24,7 +24,10 @@ pub fn get_day01(data: &Vec<String>) -> Option<i32> {
     }
     let mut entries: Vec<_> = m.into_iter().collect();
     entries.sort_by_key(|entry| entry.1);
-    entries.reverse();
+
+    if !part_two {
+        entries.reverse();
+    }
 
     let result = entries[0].0 * entries[1].0 *entries[2].0;
     
@@ -84,13 +87,27 @@ mod tests {
     fn test_get_day() {
         let data = fill_input();
 
-        let day = get_day01(&data);
+        let day = get_day01(&data, false);
 
         assert_eq!(day.is_none(), false);
 
         let solution = day.unwrap();
 
         assert_eq!(solution, 186276);
+
+    }
+
+    #[test]
+    fn test_get_day_part_two() {
+        let data = fill_input();
+
+        let day = get_day01(&data, true);
+
+        assert_eq!(day.is_none(), false);
+
+        let solution = day.unwrap();
+
+        assert_eq!(solution, 193050);
 
     }
 }

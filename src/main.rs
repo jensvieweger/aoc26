@@ -7,7 +7,9 @@ use crate::utils::*;
 use std::env;
 
 fn day01() {
-    println!("{:?}", get_day01(&read_lines()).unwrap());
+    let data = read_lines();
+    println!("{:?}", get_day01(&data, false).unwrap());
+    println!("{:?}", get_day01(&data, true).unwrap());
 }
 
 fn main() {
