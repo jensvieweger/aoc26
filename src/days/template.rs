@@ -8,6 +8,10 @@ fn parse_data(data: &Vec<String>) -> Option<Vec<u32>> {
 }
 
 pub fn get_day(data: &Vec<String>) -> Option<u32> {
+    let parsed_data = parse_data(data);
+    if parsed_data.is_none() {
+        return None;
+    }
     None
 }
 
