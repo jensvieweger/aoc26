@@ -27,7 +27,19 @@ pub fn get_day03(data: &Vec<String>) -> Option<u32> {
         println!("PANIC, wood isnt square!");
         return None
     }
-
+// better:
+/*
+ let len = wood.len();
+    wood.iter().enumerate().flat_map(|(x, row)| {
+        row.iter().enumerate().filter_map(move |(y, &tree)| {
+            tree.then(|| {
+                (1..len - x.max(y))
+                    .filter(move |&size| wood[x + size][y] && wood[x][y + size] && wood[x + size][y + size])
+                    .count()
+            })
+        })
+    }).sum::<usize>()
+    */
     let mut count = 0;
     let len = wood.len();
     for x in 0..len-1 {
